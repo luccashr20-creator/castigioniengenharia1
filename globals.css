@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  line-height: 1.65;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-tactic), sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-body font-bold text-[0.78rem] tracking-[0.14em] uppercase text-accent;
+  }
+
+  .rule {
+    @apply h-0.5 w-10 bg-accent;
+  }
+
+  .rule-line {
+    @apply h-px flex-1 bg-line;
+  }
+
+  .section-head {
+    @apply flex items-center gap-4 mb-6;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center font-bold text-[0.85rem] tracking-[0.03em] px-6 py-3.5 rounded min-h-[44px] transition-all duration-200 ease-out;
+    touch-action: manipulation;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white shadow-[0_2px_8px_rgba(245,103,19,0.25)];
+  }
+  .btn-primary:hover {
+    @apply bg-accent-dark -translate-y-0.5 shadow-[0_6px_16px_rgba(245,103,19,0.35)];
+  }
+  .btn-primary:active {
+    @apply translate-y-0;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent border-2 border-ink text-ink;
+  }
+  .btn-outline:hover {
+    @apply border-accent text-accent;
+  }
+
+  .btn-outline-light {
+    @apply btn bg-transparent border-2 border-white/40 text-white;
+  }
+  .btn-outline-light:hover {
+    @apply border-accent text-accent;
+  }
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #f7f7f7, 0 0 0 4px #f56713;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
